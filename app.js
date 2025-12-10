@@ -13,11 +13,32 @@ const buttons = document.querySelectorAll('.button');
 const calculator = document.querySelector('#calculator');
 
 calculator.addEventListener('click', (event) => {
-  console.log(event.target.innerText);
-  if (event.target.classList.contains('number')) {
-  }
-  if (event.target.innerText === '*') {
 
+  // numbers 
+  const value = event.target.innerText;
+   if (event.target.classList.contains("number")) {
+     appendNumber(value);
+     updateDisplay();
+     return; 
+   }
+
+  // operators 
+if (value === "+" value === "-" value === "*" value === "/" {
+  setOperation(value);
+  updateDisplay();
+  return;
+
+  //equals
+  if(value === "=" {
+    calculate();
+    updateDisplay();
+    return;
+
+    //c
+    if (value === "C") {
+      clear();
+      updateDisplay();
+      return;
   }
 });
 
