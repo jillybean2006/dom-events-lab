@@ -1,5 +1,5 @@
 /*-------------------------------- Constants --------------------------------*/
-const display = document.getElementById('display');
+const display = document.querySelector('.display');
 /*-------------------------------- Variables --------------------------------*/
 let firstNumber =".";
 let secondNumber = "";
@@ -23,11 +23,15 @@ calculator.addEventListener('click', (event) => {
    }
 
   // operators 
-if (value === "+" value === "-" value === "*" value === "/" {
+if (
+  value === "+" ||
+    value === "-" ||
+  value === "*" ||
+    value === "/" ) {
   setOperation(value);
   updateDisplay();
   return;
-
+}
   //equals
   if(value === "=" {
     calculate();
@@ -44,9 +48,11 @@ if (value === "+" value === "-" value === "*" value === "/" {
 
 /*-------------------------------- Functions --------------------------------*/
 function appendNumber(number) {
-    if (shouldResetScreen){display.value = "" }
+    if (shouldResetScreen) { 
+      display.textContent = ""; 
     shouldResetScreen = false;
-    display.value += number;
+    } 
+  display.textContent += number;
 }
 
 function setOperation(op) {
@@ -59,7 +65,7 @@ function setOperation(op) {
 function calculate() {
 if (operator === null || shouldResetScreen) return;
 secondNumber = display.value;
-display.value = roundResult(
+display.textContent = roundResult(
     operate(operator, firstNumber, secondNumber)
 );
 operator = null;
@@ -70,8 +76,32 @@ function roundResult(number) {
 }
 
 function clear() {
-    display.value = "";
+    display.textContent = "";
     firstNumber = "";
     secondNumber = "";
     operator = null;
+}
+
+function operate(operator, a, b)
+a = parseFloat(a);
+b = parseFloat(b);
+
+switch (operator) {
+  case "+":
+    return a + b;
+  case "-":
+    return a - b;
+  case "*":
+    return a * b;
+  case "/":
+    if (b === 0) return "Error";
+    return a / b;
+  default:
+    return null;
+}
+}
+function evaluate() {
+  calculate();
+}
+function updateDisplay() {
 }
